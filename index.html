@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Студия детейлинга и автосервис: мойка, химчистка, полировка, керамика. Онлайн-калькулятор стоимости и быстрая запись." />
+  <title>Детейлинг и автосервис — онлайн-расчёт стоимости</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======================= ШАПКА ======================= -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">
+        <span class="logo__mark">◆</span>
+        <span class="logo__text" data-config="business.name">Detailing</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#calculator" class="nav__link">Калькулятор</a>
+        <a href="#portfolio" class="nav__link">Работы</a>
+        <a href="#reviews" class="nav__link">Отзывы</a>
+        <a href="#faq" class="nav__link">Вопросы</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--ghost header__phone"
+           data-config-href="business.phoneHref"
+           data-config-text="business.phone"
+           href="tel:+70000000000">
+          <span class="header__phone-icon">☎</span>
+          <span class="header__phone-text">Позвонить</span>
+        </a>
+        <a class="btn btn--accent"
+           data-config-href="business.telegram"
+           href="https://t.me/detailing_zayavki_avto_bot"
+           target="_blank" rel="noopener">Записаться в Telegram</a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= ПЕРВЫЙ ЭКРАН ======================= -->
+    <section class="hero" id="hero">
+      <div class="hero__glow"></div>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="badge" data-config="business.tagline">Детейлинг премиум-класса</span>
+          <h1 class="hero__title">
+            Ваш автомобиль заслуживает <span class="text-accent">идеального блеска</span>
+          </h1>
+          <p class="hero__subtitle">
+            Профессиональный детейлинг и автосервис в
+            <span data-config="business.city">городе</span>.
+            Рассчитайте стоимость онлайн и запишитесь за минуту.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#calculator" class="btn btn--accent btn--lg">Рассчитать стоимость</a>
+            <a class="btn btn--outline btn--lg"
+               data-config-href="business.telegram"
+               href="https://t.me/detailing_zayavki_avto_bot"
+               target="_blank" rel="noopener">
+              Записаться в Telegram
+            </a>
+          </div>
+
+          <ul class="advantages" id="advantages">
+            <!-- заполняется из config.js -->
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__card">
+            <div class="hero__card-glow"></div>
+            <div class="hero__stat">
+              <strong>12+</strong><span>лет на рынке</span>
+            </div>
+            <div class="hero__stat">
+              <strong>8000+</strong><span>довольных клиентов</span>
+            </div>
+            <div class="hero__stat">
+              <strong>4.9</strong><span>средняя оценка</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= КАЛЬКУЛЯТОР ======================= -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Калькулятор стоимости</h2>
+          <p class="section__subtitle">Выберите класс авто и отметьте нужные услуги — цена рассчитается мгновенно.</p>
+        </div>
+
+        <div class="calc">
+          <!-- Шаг 1: класс авто -->
+          <div class="calc__block">
+            <h3 class="calc__label">1. Класс автомобиля</h3>
+            <div class="calc__classes" id="calcClasses">
+              <!-- заполняется из config.js -->
+            </div>
+          </div>
+
+          <!-- Шаг 2: услуги -->
+          <div class="calc__block">
+            <h3 class="calc__label">2. Выберите услуги</h3>
+            <div class="calc__services" id="calcServices">
+              <!-- заполняется из config.js -->
+            </div>
+          </div>
+
+          <!-- Итог -->
+          <aside class="calc__summary">
+            <h3 class="calc__summary-title">Ваш расчёт</h3>
+            <div class="calc__selected" id="calcSelected">
+              <p class="calc__empty">Услуги пока не выбраны</p>
+            </div>
+            <div class="calc__total">
+              <span>Итого:</span>
+              <strong id="calcTotal">0 ₽</strong>
+            </div>
+            <button class="btn btn--accent btn--block btn--lg" id="calcSubmit" disabled>
+              Отправить заявку с расчётом
+            </button>
+            <p class="calc__note">Точная цена может отличаться в зависимости от состояния авто.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ПРИМЕРЫ РАБОТ ======================= -->
+    <section class="section section--alt" id="portfolio">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Примеры работ</h2>
+          <p class="section__subtitle">Результаты, которыми мы гордимся.</p>
+        </div>
+        <div class="portfolio" id="portfolioGrid">
+          <!-- заполняется из config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ОТЗЫВЫ ======================= -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Отзывы клиентов</h2>
+          <p class="section__subtitle">Нам доверяют владельцы автомобилей разных марок.</p>
+        </div>
+        <div class="reviews" id="reviewsGrid">
+          <!-- заполняется из config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ======================= -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <h2 class="section__title">Частые вопросы</h2>
+          <p class="section__subtitle">Отвечаем на то, что спрашивают чаще всего.</p>
+        </div>
+        <div class="faq" id="faqList">
+          <!-- заполняется из config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ФОРМА ЗАПИСИ ======================= -->
+    <section class="section" id="booking">
+      <div class="container container--narrow">
+        <div class="booking">
+          <div class="booking__head">
+            <h2 class="section__title">Быстрая запись</h2>
+            <p class="section__subtitle">Оставьте контакты — перезвоним в течение 15 минут.</p>
+          </div>
+
+          <form class="form" id="bookingForm" novalidate>
+            <div class="form__row">
+              <div class="form__field">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Иван" required />
+                <span class="form__error" data-error-for="name"></span>
+              </div>
+              <div class="form__field">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+                <span class="form__error" data-error-for="phone"></span>
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="form__field">
+                <label for="car">Марка автомобиля</label>
+                <input type="text" id="car" name="car" placeholder="Например, BMW X5" required />
+                <span class="form__error" data-error-for="car"></span>
+              </div>
+              <div class="form__field">
+                <label for="service">Интересует услуга</label>
+                <select id="service" name="service">
+                  <option value="">Не выбрано</option>
+                  <!-- заполняется из config.js -->
+                </select>
+              </div>
+            </div>
+
+            <div class="form__field form__field--full">
+              <label for="comment">Комментарий (необязательно)</label>
+              <textarea id="comment" name="comment" rows="3" placeholder="Удобное время, особенности авто..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--accent btn--block btn--lg">Записаться</button>
+            <p class="form__policy">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= ПОДВАЛ ======================= -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <a href="#hero" class="logo logo--footer">
+          <span class="logo__mark">◆</span>
+          <span class="logo__text" data-config="business.name">Detailing</span>
+        </a>
+        <p class="footer__desc" data-config="business.tagline">Детейлинг и автосервис премиум-класса</p>
+        <div class="footer__socials">
+          <a data-config-href="business.telegram" href="#" target="_blank" rel="noopener">Telegram</a>
+          <a data-config-href="business.whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">Контакты</h4>
+        <ul class="footer__list">
+          <li><span class="footer__icon">📍</span><span data-config="business.address">Адрес</span></li>
+          <li>
+            <span class="footer__icon">☎</span>
+            <a data-config-href="business.phoneHref" data-config-text="business.phone" href="tel:+70000000000">Телефон</a>
+          </li>
+          <li>
+            <span class="footer__icon">✉</span>
+            <a data-config-href="mailto:hello@example.com" data-config-text="business.email" href="mailto:hello@example.com">Email</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4 class="footer__title">График работы</h4>
+        <ul class="footer__list" id="footerSchedule">
+          <!-- заполняется из config.js -->
+        </ul>
+      </div>
+
+      <div class="footer__col footer__col--map">
+        <h4 class="footer__title">Мы на карте</h4>
+        <div class="footer__map">
+          <iframe
+            id="mapFrame"
+            title="Карта"
+            loading="lazy"
+            src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container">
+        <span>© <span id="year"></span> <span data-config="business.name">Detailing</span>. Все права защищены.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= МОДАЛЬНОЕ ОКНО ======================= -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close-modal aria-label="Закрыть">✕</button>
+      <div class="modal__icon">✓</div>
+      <h3 class="modal__title" id="modalTitle">Заявка отправлена!</h3>
+      <p class="modal__text" id="modalText">Спасибо! Мы свяжемся с вами в течение 15 минут.</p>
+      <div class="modal__summary" id="modalSummary"></div>
+      <button class="btn btn--accent btn--block" data-close-modal>Отлично</button>
+    </div>
+  </div>
+
+  <!-- Подключение скриптов: сначала конфиг, затем логика -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
